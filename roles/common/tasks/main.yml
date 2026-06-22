@@ -33,6 +33,7 @@
       - python3-pip
       - qbittorrent
       - quilt
+      - redshift
       - ripgrep
       - rsync
       - shellcheck

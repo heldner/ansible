@@ -1,6 +1,9 @@
 # nobeep
 xset -b
 
+# set color temperature
+redshift -P -O 6000
+
 # language
 export LC_ALL=en_US.UTF-8
 
