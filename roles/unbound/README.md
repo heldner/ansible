@@ -1,11 +1,12 @@
 # unbound
 
-## Table of content
+## Table of contents
 
 - [Requirements](#requirements)
 - [Default Variables](#default-variables)
-  - [access_control](#access_control)
-  - [default_forward_addresses](#default_forward_addresses)
+  - [unbound_access_control](#unbound_access_control)
+  - [unbound_default_forward_addresses](#unbound_default_forward_addresses)
+  - [unbound_forward_ssl_upstream](#unbound_forward_ssl_upstream)
   - [unbound_interface](#unbound_interface)
   - [unbound_port](#unbound_port)
 - [Discovered Tags](#discovered-tags)
@@ -21,26 +22,33 @@ None.
 
 ## Default Variables
 
-### access_control
+### unbound_access_control
 
 #### Default value
 
 ```YAML
-access_control:
+unbound_access_control:
   - 127.0.0.1/32 allow_snoop
   - ::1 allow_snoop
 ```
 
-### default_forward_addresses
+### unbound_default_forward_addresses
 
 #### Default value
 
 ```YAML
-default_forward_addresses:
+unbound_default_forward_addresses:
+  - 8.8.8.8@853
   - 1.1.1.1@853
   - 1.0.0.1@853
-  - 9.9.9.9@853
-  - 149.112.112.112@853
+```
+
+### unbound_forward_ssl_upstream
+
+#### Default value
+
+```YAML
+unbound_forward_ssl_upstream: true
 ```
 
 ### unbound_interface
@@ -62,7 +70,6 @@ unbound_port: 53
 ## Discovered Tags
 
 **_unbound_**
-
 
 ## Dependencies
 

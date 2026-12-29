@@ -2,7 +2,7 @@ server:
     verbosity: 1
     interface: {{ unbound_interface }}
     port: {{ unbound_port }}
-    {% for rule in access_control -%}
+    {% for rule in unbound_access_control -%}
     access-control: {{ rule }}
     {% endfor -%}
     do-daemonize: yes
@@ -15,8 +15,10 @@ server:
     module-config: "iterator"
     forward-zone:
         name: "."
+{% if unbound_forward_ssl_upstream %}
         forward-ssl-upstream: yes
-{% for address in default_forward_addresses %}
+{% endif %}
+{% for address in unbound_default_forward_addresses %}
         forward-addr: {{ address }}
 {% endfor %}
 {%- if unbound_custom_zones is defined %}
