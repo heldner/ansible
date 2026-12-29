@@ -31,9 +31,21 @@
   become: true
   tags: v2ray
 
+- name: Copy v2ray systemd
+  ansible.builtin.copy:
+    content: "{{ lookup('template', 'templates/v2ray.service.j2' ) }}"
+    dest: '/etc/systemd/system/v2ray.service'
+    mode: '0644'
+    owner: 'root'
+    group: 'root'
+  become: true
+  notify:
+    - Systemctl daemon-reload
+    - Restart v2ray
+  tags: v2ray
+
 - name: Flush v2ray handlers
   meta: flush_handlers
-  when: v2ray_mode != 'client'
   tags: v2ray
 
 - name: Generate v2ray config
@@ -41,8 +53,8 @@
     content: "{{ lookup('template',
       'templates/v2ray-{{ v2ray_mode }}.json.j2') | to_nice_json('  ') }}"
     dest: /etc/v2ray/config.json
-    mode: '0644'
-    owner: 'root'
+    mode: '0640'
+    owner: 'nobody'
     group: 'root'
   become: true
   notify: Restart v2ray
