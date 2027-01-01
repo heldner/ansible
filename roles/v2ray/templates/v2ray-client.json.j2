@@ -47,7 +47,7 @@
         ]
       },
       "streamSettings": {
-        "network": "ws",
+        "network": "{{ v2ray_network | default('ws') }}",
         "security": "tls",
         "wsSettings": {
           "path": "/{{ v2ray_ws_path }}"
