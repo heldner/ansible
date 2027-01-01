@@ -1,17 +1,22 @@
 #!/bin/sh
-COMMAND="$1"
-DIRNAME="$(dirname $0)"
+
+DIRNAME="$(dirname "$0")"
+CURDIR="$(dirname $(realpath "$0"))"
 
 usage() {
-  printf "%s" "Usage: $(basename $0) <pause> <any command>"
+  printf "%s" "Usage: $(basename "$0") <pause> <any command>"
 }
 
-case "$COMMAND" in
+case "$1" in
+  play)
+    playerctl play ;;
   pause)
-    playerctl play-pause;;
-  help)
-    usage;;
+    playerctl pause ;;
+  next)
+    playerctl next ;;
+  prev)
+    playerctl previous
+    playerctl previous ;;
   *)
-    "$DIRNAME/now_playing" && exit 0;
-    playerctl $1;;
+    "${CURDIR}/now_playing" ;;
 esac
